@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula Completa: Diagrama MER e DER</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ 
+            startOnLoad: true, 
+            theme: 'base', 
+            themeVariables: { 
+                primaryColor: '#f8fafc', 
+                primaryBorderColor: '#3b82f6', 
+                primaryTextColor: '#1e293b' 
+            } 
+        });
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: #f8fafc;
+        }
+        .code-block {
+            background-color: #1e293b;
+            color: #f8fafc;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            font-family: 'Fira Code', 'Courier New', Courier, monospace;
+            overflow-x: auto;
+        }
+        .section-card {
+            background: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+        .concept-badge {
+            display: inline-block;
+            background-color: #e0f2fe;
+            color: #0369a1;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        /* Efeito spoiler para esconder respostas sem quebrar o Mermaid */
+        .spoiler-content {
+            filter: blur(8px);
+            transition: filter 0.3s ease;
+            cursor: pointer;
+        }
+        .spoiler-content:hover, .spoiler-content.revealed {
+            filter: blur(0);
+        }
+        .spoiler-container {
+            position: relative;
+        }
+        .spoiler-label {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 999px;
+            font-weight: bold;
+            pointer-events: none;
+            transition: opacity 0.3s;
+            z-index: 10;
+        }
+        .spoiler-container:hover .spoiler-label {
+            opacity: 0;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+    <!-- Header -->
+    <header class="bg-indigo-600 text-white py-12 shadow-lg">
+        <div class="max-w-4xl mx-auto px-6">
+            <h1 class="text-4xl font-extrabold mb-4 flex items-center gap-3">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />
+                </svg>
+                Masterclass: Modelagem de Dados (MER e DER)
+            </h1>
+            <p class="text-xl text-indigo-100">Aprenda a planejar e desenhar bancos de dados antes de escrever qualquer código SQL. A fundação de sistemas robustos começa aqui.</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-6 py-10">
+
+        <!-- Introdução -->
+        <section class="section-card">
+            <h2 class="text-2xl font-bold text-indigo-700 border-b-2 border-indigo-100 pb-2 mb-4">1. O que é o MER e o DER?</h2>
+            <p class="mb-4 text-slate-600 leading-relaxed">
+                Antes de criar tabelas no SQL Server, precisamos <strong>planejar</strong>. É aqui que entram o MER e o DER:
+            </p>
+            <ul class="list-disc list-inside space-y-2 text-slate-600 mb-4">
+                <li><span class="font-bold text-slate-800">MER (Modelo Entidade-Relacionamento):</span> É o conceito teórico. Define quais são as informações que nosso banco de dados precisa guardar e como elas se relacionam.</li>
+                <li><span class="font-bold text-slate-800">DER (Diagrama Entidade-Relacionamento):</span> É a representação gráfica e visual do MER. É o "desenho" (como uma planta baixa de uma casa) que os programadores analisam.</li>
+            </ul>
+        </section>
+
+        <!-- Componentes -->
+        <section class="section-card">
+            <h2 class="text-2xl font-bold text-indigo-700 border-b-2 border-indigo-100 pb-2 mb-4">2. Os 3 Pilares da Modelagem</h2>
+            
+            <div class="grid md:grid-cols-3 gap-6 mt-6">
+                <div class="bg-blue-50 p-5 rounded-lg border border-blue-200">
+                    <span class="concept-badge">Entidades</span>
+                    <p class="text-sm text-slate-700 mb-2">São os "Substantivos". Coisas do mundo real que queremos guardar dados.</p>
+                    <p class="text-xs font-mono bg-white p-2 rounded border border-slate-200">Ex: Cliente, Produto, Médico</p>
+                </div>
+
+                <div class="bg-emerald-50 p-5 rounded-lg border border-emerald-200">
+                    <span class="concept-badge bg-emerald-200 text-emerald-800">Atributos</span>
+                    <p class="text-sm text-slate-700 mb-2">São os "Adjetivos". Características que descrevem uma Entidade.</p>
+                    <p class="text-xs font-mono bg-white p-2 rounded border border-slate-200">Ex: Nome, CPF, Preço</p>
+                </div>
+
+                <div class="bg-purple-50 p-5 rounded-lg border border-purple-200">
+                    <span class="concept-badge bg-purple-200 text-purple-800">Relacionamentos</span>
+                    <p class="text-sm text-slate-700 mb-2">São os "Verbos". Como as Entidades interagem entre si.</p>
+                    <p class="text-xs font-mono bg-white p-2 rounded border border-slate-200">Ex: Cliente <b>COMPRA</b> Produto</p>
+                </div>
+            </div>
+
+            <h3 class="text-xl font-semibold mt-8 mb-4">Veja como fica no formato Visual (DER):</h3>
+            <div class="bg-slate-50 border border-slate-200 rounded-lg p-6 flex justify-center">
+<div class="mermaid">
+erDiagram
+    CLIENTE ||--o{ ENCOMENDA : "faz"
+    CLIENTE {
+        int ID_Cliente PK
+        string Nome
+        string Email
+    }
+    ENCOMENDA {
+        int ID_Encomenda PK
+        date Data_Compra
+        float Total
+    }
+</div>
+            </div>
+            <p class="text-sm text-slate-500 text-center mt-2">Diagrama mostrando que 1 Cliente pode fazer Múltiplas Encomendas.</p>
+        </section>
+
+        <!-- Simbologia e Tabelas -->
+        <section class="section-card">
+            <h2 class="text-2xl font-bold text-indigo-700 border-b-2 border-indigo-100 pb-2 mb-4">3. Simbologia e Tabelas Reais (Cardinalidade)</h2>
+            <p class="mb-6 text-slate-600">
+                A notação gráfica mais utilizada chama-se <strong>Crow's Foot (Pé de Galinha)</strong>. Abaixo mostramos como ler estes símbolos e como eles viram <strong>Tabelas</strong> através de <i>Chaves Estrangeiras (FK)</i>.
+            </p>
+
+            <div class="overflow-x-auto mb-8">
+                <table class="min-w-full text-left text-sm border border-slate-200 rounded-lg overflow-hidden">
+                    <thead class="bg-indigo-50 text-indigo-800">
+                        <tr>
+                            <th class="px-4 py-3 border-b border-slate-200">Símbolo Visual</th>
+                            <th class="px-4 py-3 border-b border-slate-200">Significado</th>
+                            <th class="px-4 py-3 border-b border-slate-200">Leitura Prática</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 bg-white text-slate-700">
+                        <tr>
+                            <td class="px-4 py-3 font-mono font-bold text-indigo-600">||--||</td>
+                            <td>1 e apenas 1 (1:1)</td>
+                            <td>Tem obrigatoriamente um único.</td>
+                        </tr>
+                        <tr>
+                            <td class="px-4 py-3 font-mono font-bold text-indigo-600">||--o{</td>
+                            <td>0 ou Muitos (1:N)</td>
+                            <td>Pode não ter nenhum, ter um, ou ter vários.</td>
+                        </tr>
+                        <tr>
+                            <td class="px-4 py-3 font-mono font-bold text-indigo-600">}o--o{</td>
+                            <td>Muitos para Muitos (N:M)</td>
+                            <td>Vários de um lado ligam-se a vários do outro.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Exemplo 1: 1:1 -->
+            <h3 class="text-xl font-semibold mb-3 text-slate-800 border-l-4 border-blue-500 pl-3">Exemplo 1: Relação 1 para 1 (1:1)</h3>
+            <p class="mb-4 text-slate-600 text-sm">Regra: Um funcionário tem apenas um crachá de acesso, e um crachá pertence a apenas um funcionário.</p>
+            
+            <div class="bg-slate-50 border border-slate-200 rounded-lg p-6 flex flex-col items-center mb-8">
+<div class="mermaid">
+erDiagram
+    FUNCIONARIO ||--|| CRACHA : "usa"
+    FUNCIONARIO {
+        int ID_Funcionario PK
+        string Nome
+    }
+    CRACHA {
+        int ID_Cracha PK
+        string Codigo
+        int ID_Funcionario FK
+    }
+</div>
+                <div class="flex flex-col md:flex-row gap-4 w-full mt-6 justify-center">
+                    <div class="bg-white border border-slate-200 rounded shadow-sm p-3 w-full md:w-1/3">
+                        <h4 class="font-bold text-center bg-blue-100 text-blue-800 py-1 rounded mb-2">Tabela FUNCIONARIO</h4>
+                        <table class="w-full text-xs text-center border-collapse">
+                            <tr class="bg-slate-100"><th class="border p-1">ID (PK)</th><th class="border p-1">Nome</th></tr>
+                            <tr><td class="border p-1 font-bold">1</td><td class="border p-1">Ana Silva</td></tr>
+                        </table>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded shadow-sm p-3 w-full md:w-1/3">
+                        <h4 class="font-bold text-center bg-emerald-100 text-emerald-800 py-1 rounded mb-2">Tabela CRACHA</h4>
+                        <table class="w-full text-xs text-center border-collapse">
+                            <tr class="bg-slate-100"><th class="border p-1">ID (PK)</th><th class="border p-1">Codigo</th><th class="border p-1 text-red-600 font-bold">ID_Func (FK)</th></tr>
+                            <tr><td class="border p-1">101</td><td class="border p-1">A-998</td><td class="border p-1 font-bold text-red-600">1</td></tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exemplo 2: 1:N -->
+            <h3 class="text-xl font-semibold mb-3 text-slate-800 border-l-4 border-purple-500 pl-3">Exemplo 2: Relação 1 para Muitos (1:N)</h3>
+            <p class="mb-4 text-slate-600 text-sm">Regra: Um cliente pode fazer várias compras. Cada compra pertence a apenas 1 cliente. A chave do cliente repete-se na tabela de compras.</p>
+            
+            <div class="bg-slate-50 border border-slate-200 rounded-lg p-6 flex flex-col items-center mb-8">
+<div class="mermaid">
+erDiagram
+    CLIENTE ||--o{ COMPRA : "realiza"
+    CLIENTE {
+        int ID_Cliente PK
+        string Nome
+    }
+    COMPRA {
+        int ID_Compra PK
+        float Valor
+        int ID_Cliente FK
+    }
+</div>
+                <div class="flex flex-col md:flex-row gap-4 w-full mt-6 justify-center">
+                    <div class="bg-white border border-slate-200 rounded shadow-sm p-3 w-full md:w-1/3">
+                        <h4 class="font-bold text-center bg-blue-100 text-blue-800 py-1 rounded mb-2">Tabela CLIENTE</h4>
+                        <table class="w-full text-xs text-center border-collapse">
+                            <tr class="bg-slate-100"><th class="border p-1">ID (PK)</th><th class="border p-1">Nome</th></tr>
+                            <tr><td class="border p-1 font-bold">1</td><td class="border p-1">Carlos</td></tr>
+                        </table>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded shadow-sm p-3 w-full md:w-1/3">
+                        <h4 class="font-bold text-center bg-purple-100 text-purple-800 py-1 rounded mb-2">Tabela COMPRA</h4>
+                        <table class="w-full text-xs text-center border-collapse">
+                            <tr class="bg-slate-100"><th class="border p-1">ID (PK)</th><th class="border p-1">Valor</th><th class="border p-1 text-red-600 font-bold">ID_Cliente (FK)</th></tr>
+                            <tr><td class="border p-1">501</td><td class="border p-1">$45</td><td class="border p-1 font-bold text-red-600">1</td></tr>
+                            <tr><td class="border p-1">502</td><td class="border p-1">$120</td><td class="border p-1 font-bold text-red-600">1</td></tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exemplo 3: N:M -->
+            <h3 class="text-xl font-semibold mb-3 text-slate-800 border-l-4 border-emerald-500 pl-3">Exemplo 3: Relação Muitos para Muitos (N:M)</h3>
+            <p class="mb-4 text-slate-600 text-sm">Regra: Um aluno tem várias disciplinas, e a disciplina tem vários alunos. <strong>Gera sempre uma Tabela Intermediária!</strong></p>
+            
+            <div class="bg-slate-50 border border-slate-200 rounded-lg p-6 flex flex-col items-center">
+<div class="mermaid">
+erDiagram
+    ALUNO ||--o{ MATRICULA : "possui"
+    DISCIPLINA ||--o{ MATRICULA : "recebe"
+    ALUNO {
+        int ID_Aluno PK
+        string Nome
+    }
+    DISCIPLINA {
+        int ID_Disciplina PK
+        string Nome_Disc
+    }
+    MATRICULA {
+        int ID_Aluno FK
+        int ID_Disciplina FK
+    }
+</div>
+                <div class="flex flex-col md:flex-row gap-4 w-full mt-6 justify-center">
+                    <div class="bg-white border border-slate-200 rounded shadow-sm p-3 w-full md:w-1/4">
+                        <h4 class="font-bold text-center bg-blue-100 text-blue-800 py-1 rounded mb-2">ALUNO</h4>
+                        <table class="w-full text-xs text-center border-collapse">
+                            <tr class="bg-slate-100"><th class="border p-1">ID (PK)</th><th class="border p-1">Nome</th></tr>
+                            <tr><td class="border p-1 font-bold">1</td><td class="border p-1">Lucas</td></tr>
+                        </table>
+                    </div>
+                    <div class="bg-white border-2 border-emerald-400 rounded shadow-md p-3 w-full md:w-1/3 relative">
+                        <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-emerald-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full">INTERMEDIÁRIA</div>
+                        <h4 class="font-bold text-center bg-emerald-100 text-emerald-800 py-1 rounded mb-2 mt-2">MATRICULA</h4>
+                        <table class="w-full text-xs text-center border-collapse">
+                            <tr class="bg-slate-100"><th class="border p-1 text-red-600">ID_Aluno (FK)</th><th class="border p-1 text-red-600">ID_Disc (FK)</th></tr>
+                            <tr><td class="border p-1 font-bold text-red-600">1</td><td class="border p-1 font-bold text-red-600">10</td></tr>
+                            <tr><td class="border p-1 font-bold text-red-600">1</td><td class="border p-1 font-bold text-red-600">20</td></tr>
+                        </table>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded shadow-sm p-3 w-full md:w-1/4">
+                        <h4 class="font-bold text-center bg-purple-100 text-purple-800 py-1 rounded mb-2">DISCIPLINA</h4>
+                        <table class="w-full text-xs text-center border-collapse">
+                            <tr class="bg-slate-100"><th class="border p-1">ID (PK)</th><th class="border p-1">Nome</th></tr>
+                            <tr><td class="border p-1 font-bold">10</td><td class="border p-1">Matemática</td></tr>
+                            <tr><td class="border p-1 font-bold">20</td><td class="border p-1">História</td></tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Exercícios de Fixação -->
+        <section class="section-card bg-slate-50 border border-slate-200">
+            <h2 class="text-2xl font-bold text-emerald-600 border-b-2 border-emerald-200 pb-2 mb-4 flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                </svg>
+                4. Exercícios de Fixação
+            </h2>
+            <p class="mb-6 text-slate-700">Pense nos cenários abaixo e tente identificar as tabelas e relacionamentos na sua cabeça antes de revelar a resposta.</p>
+            
+            <div class="space-y-8">
+                <!-- Exercício 1 -->
+                <div>
+                    <h3 class="font-bold text-lg text-slate-800 mb-2">Cenário A: Sistema de Clínica Veterinária</h3>
+                    <div class="bg-white p-4 rounded-lg shadow-sm border border-slate-200 mb-3 italic text-slate-600">
+                        "Um dono (cliente) pode ter vários animais (pets). No entanto, no nosso sistema, cada animal pertence a apenas um dono registrado."
+                    </div>
+                    <p class="mb-2 text-sm font-semibold text-slate-700">Qual é a cardinalidade e onde fica a Chave Estrangeira (FK)?</p>
+                    
+                    <div class="spoiler-container">
+                        <div class="spoiler-label">Passe o mouse para revelar</div>
+                        <div class="spoiler-content bg-emerald-50 p-4 rounded border border-emerald-200">
+                            <p class="text-slate-800"><strong>Resposta:</strong> Cardinalidade <strong>1:N (Um-para-Muitos)</strong>. Um Dono tem Muitos Pets. A Chave Estrangeira (ex: <code>ID_Dono</code>) deve ser criada dentro da tabela <strong>PET</strong>.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Exercício 2 -->
+                <div>
+                    <h3 class="font-bold text-lg text-slate-800 mb-2">Cenário B: Livros e Autores</h3>
+                    <div class="bg-white p-4 rounded-lg shadow-sm border border-slate-200 mb-3 italic text-slate-600">
+                        "Um livro pode ser escrito por vários autores diferentes. E um autor, ao longo da vida, escreve vários livros."
+                    </div>
+                    <p class="mb-2 text-sm font-semibold text-slate-700">Quantas tabelas serão criadas no banco de dados relacional para resolver isso?</p>
+                    
+                    <div class="spoiler-container">
+                        <div class="spoiler-label">Passe o mouse para revelar</div>
+                        <div class="spoiler-content bg-emerald-50 p-4 rounded border border-emerald-200">
+                            <p class="text-slate-800"><strong>Resposta:</strong> Serão necessárias <strong>TRÊS (3)</strong> tabelas. Como a relação é N:M (Muitos-para-Muitos), precisaremos das tabelas <code>LIVRO</code>, <code>AUTOR</code> e uma tabela intermediária chamada <code>LIVRO_AUTOR</code> contendo o ID do livro e o ID do autor.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Desafio Final -->
+        <section class="section-card bg-gradient-to-br from-slate-900 to-indigo-900 text-white shadow-xl relative overflow-hidden">
+            <!-- Icon Background -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="absolute -right-4 -bottom-4 h-48 w-48 text-indigo-500 opacity-20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+
+            <div class="relative z-10">
+                <h2 class="text-3xl font-extrabold text-white pb-2 mb-4 flex items-center gap-2">
+                    🚀 Desafio Master: Modelagem de E-commerce
+                </h2>
+                <p class="mb-4 text-indigo-100 text-lg">
+                    Chegou a hora de juntar tudo. Leia as regras do nosso E-commerce e veja como fica o MER final.
+                </p>
+
+                <div class="bg-black bg-opacity-30 p-5 rounded-lg border border-indigo-500/30 mb-6">
+                    <h3 class="font-bold text-xl mb-3 text-indigo-200">Regras de Negócio:</h3>
+                    <ul class="list-disc list-inside space-y-2 text-indigo-50">
+                        <li>Um <strong>Cliente</strong> faz vários <strong>Pedidos</strong> (1:N).</li>
+                        <li>Um <strong>Pedido</strong> contém vários <strong>Produtos</strong>, e um <strong>Produto</strong> pode estar em vários <strong>Pedidos</strong> (N:M).</li>
+                        <li>Logo, a relação entre Pedido e Produto precisa ser "quebrada" numa tabela intermediária chamada <strong>Item_Pedido</strong>.</li>
+                    </ul>
+                </div>
+
+                <div class="spoiler-container mt-6">
+                    <div class="spoiler-label bg-indigo-600 text-white px-6 py-2">Passar o mouse para revelar o DER Completo</div>
+                    <div class="spoiler-content bg-white p-6 rounded-lg text-slate-800" onclick="this.classList.toggle('revealed')">
+                        <h4 class="text-center font-bold text-indigo-800 mb-4 text-xl">Diagrama Final: E-commerce</h4>
+<div class="mermaid">
+erDiagram
+    CLIENTE ||--o{ PEDIDO : "realiza"
+    PEDIDO ||--|{ ITEM_PEDIDO : "contem"
+    PRODUTO ||--o{ ITEM_PEDIDO : "esta presente em"
+    
+    CLIENTE {
+        int ID_Cliente PK
+        string Nome
+        string Email
+    }
+    
+    PEDIDO {
+        int ID_Pedido PK
+        date DataPedido
+        int ID_Cliente FK
+    }
+    
+    ITEM_PEDIDO {
+        int ID_Pedido FK
+        int ID_Produto FK
+        int Quantidade
+        float Preco_Momento
+    }
+    
+    PRODUTO {
+        int ID_Produto PK
+        string Descricao
+        float Preco_Atual
+    }
+</div>
+                        <p class="text-sm text-slate-600 mt-4 border-t pt-4 text-center">
+                            <strong>Note a Tabela Intermediária ITEM_PEDIDO:</strong> Além de juntar o ID do Pedido e o ID do Produto, ela guarda atributos próprios da relação, como a <em>Quantidade</em> comprada e o <em>Preço no Momento da Compra</em> (pois o preço do produto pode mudar no futuro).
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-slate-900 text-slate-400 py-8 text-center mt-8">
+        <p>© 2026 Curso de Banco de Dados. Um bom planejamento poupa horas de código!</p>
+    </footer>
+
+</body>
+</html>
